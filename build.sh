@@ -90,7 +90,7 @@ fi
 [ "$OS" = Darwin ] && RUST_TARGET="${ARCH}-apple-darwin"
 
 MAKE="${MAKE:-$(command -v gmake || command -v make)}"
-"$MAKE" --version 2>/dev/null | grep -q 'GNU Make' || {
+grep -q 'GNU Make' < <("$MAKE" --version 2>/dev/null) || {
   echo "GNU make required" >&2
   exit 1
 }

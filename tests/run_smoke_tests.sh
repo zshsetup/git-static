@@ -39,7 +39,7 @@ fail() {
   exit 1
 }
 
-"$GIT" --version | grep -q '^git version ' || fail "git --version"
+grep -q '^git version ' < <("$GIT" --version) || fail "git --version"
 pass "$("$GIT" --version)"
 
 cp -R "$DIST" "$TMP/moved"
